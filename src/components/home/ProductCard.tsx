@@ -9,8 +9,31 @@ import {
   Button,
   CardHeader,
 } from "@mui/material";
+import { addToCart, removeFromCart } from "../../redux/cartSlice";
+import { useAppDispatch } from "../../redux/hooks";
+import { removeProduct } from "../../redux/productSlice";
 
-export const ProductCard = ({ product }: { product: Product }) => {
+export const ProductCard = ({
+  product,
+  type,
+}: {
+  product: Product;
+  type?: "add" | "remove";
+}) => {
+  const dispatch = useAppDispatch();
+
+  const handleAction = () => {
+    if (type === "add") {
+      dispatch(addToCart(product));
+    }
+    if (type === "remove") {
+      dispatch(removeFromCart(product.id));
+    }
+  };
+
+  const handleRemoveProduct = () => {
+    dispatch(removeProduct(product.id));
+  };
   return (
     <Card
       sx={{
@@ -26,6 +49,19 @@ export const ProductCard = ({ product }: { product: Product }) => {
       }}
       elevation={3}
     >
+      {!type && (
+        <Button
+          size="small"
+          variant="contained"
+          sx={{
+            textTransform: "none",
+            justifyContent: "center",
+          }}
+          onClick={handleRemoveProduct}
+        >
+          x
+        </Button>
+      )}
       <CardHeader
         title={
           <Typography variant="subtitle1" noWrap sx={{ fontWeight: "600" }}>
@@ -74,16 +110,24 @@ export const ProductCard = ({ product }: { product: Product }) => {
           </Box>
         )}
       </CardContent>
-      <CardActions sx={{ justifyContent: "center", pb: 2, pt: 0 }}>
-        <Button
-          size="small"
-          disabled={!product.inStock}
-          variant="contained"
-          sx={{ textTransform: "none", fontWeight: "600", px: 3 }}
-        >
-          Add to cart
-        </Button>
-      </CardActions>
+      {type && (
+        <CardActions sx={{ justifyContent: "center", pb: 2, pt: 0 }}>
+          <Button
+            size="small"
+            variant="outlined"
+            disabled={!product.inStock && type === "add"}
+            sx={{
+              textTransform: "none",
+              fontWeight: "600",
+              px: 3,
+              justifyContent: "start",
+            }}
+            onClick={handleAction}
+          >
+            {type === "add" ? "Add to cart" : "Remove"}
+          </Button>
+        </CardActions>
+      )}
     </Card>
   );
 };

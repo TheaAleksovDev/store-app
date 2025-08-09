@@ -8,12 +8,13 @@ import {
   CardActions,
   Button,
 } from "@mui/material";
-import { products } from "../../utils/data";
 import { ProductCard } from "./ProductCard";
+import { useAppSelector } from "../../redux/hooks";
 
 export const Home = () => {
+  const products = useAppSelector((state) => state.products);
   const displayProducts = products.map((product) => {
-    return <ProductCard product={product} />;
+    return <ProductCard product={product} type="add" />;
   });
   return (
     <Box

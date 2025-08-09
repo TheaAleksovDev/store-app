@@ -1,11 +1,11 @@
-import React from "react";
 import { Box } from "@mui/material";
-import { products } from "../../utils/data";
 import { ProductCard } from "../home/ProductCard";
+import { useAppSelector } from "../../redux/hooks";
 
 export const Cart = () => {
-  const displayProducts = products.map((product) => {
-    return <ProductCard product={product} />;
+  const productsInCart = useAppSelector((state) => state.cart);
+  const displayProducts = productsInCart.map((product) => {
+    return <ProductCard product={product} type="remove" />;
   });
   return (
     <Box
@@ -14,10 +14,10 @@ export const Cart = () => {
         flexWrap: "wrap",
         gap: 3,
         marginTop: 2,
-        justifyContent: "center",
+        justifyContent: "start",
       }}
     >
-      {products.length && displayProducts}
+      {productsInCart.length && displayProducts}
     </Box>
   );
 };

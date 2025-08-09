@@ -15,7 +15,6 @@ export interface Product {
 }
 
 export const products: Product[] = [
-  // Existing 9
   {
     id: "m1",
     name: "Dell UltraSharp U2723QE",
